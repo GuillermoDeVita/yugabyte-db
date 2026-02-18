@@ -8440,7 +8440,7 @@ yb_get_tablet_metadata(PG_FUNCTION_ARGS)
 	Tuplestorestate *tupstore;
 	MemoryContext per_query_ctx;
 	MemoryContext oldcontext;
-	static int	ncols = 9;
+	static int	ncols = 11;
 
 	/* check to see if caller supports us returning a tuplestore */
 	if (rsinfo == NULL || !IsA(rsinfo, ReturnSetInfo))
@@ -8532,8 +8532,8 @@ yb_get_tablet_metadata(PG_FUNCTION_ARGS)
 		}
 		else
 		{
-			nulls[7] = true;
-			nulls[8] = true;
+			nulls[9] = true;	/* ssts_size */
+			nulls[10] = true;	/* wals_size */
 		}
 
 		tuplestore_putvalues(tupstore, tupdesc, values, nulls);

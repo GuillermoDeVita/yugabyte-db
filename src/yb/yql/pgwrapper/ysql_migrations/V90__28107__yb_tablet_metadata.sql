@@ -16,8 +16,8 @@ BEGIN;
      1, 100, 0, '-', 'f',
      false, false, true, true, 'v',
      'r', 0, 0, 2249, '',
-     '{25,25,25,25,25,23,23,25,1009}', '{o,o,o,o,o,o,o,o,o}',
-     '{tablet_id,object_uuid,namespace,object_name,type,start_hash_code,end_hash_code,leader,replicas}',
+     '{25,25,25,25,25,23,23,25,1009,1009,1009}', '{o,o,o,o,o,o,o,o,o,o,o}',
+     '{tablet_id,object_uuid,namespace,object_name,type,start_hash_code,end_hash_code,leader,replicas,active_ssts_size,wals_size}',
      NULL, NULL,
      'yb_get_tablet_metadata', NULL, NULL, NULL, NULL)
   ON CONFLICT DO NOTHING;
@@ -53,7 +53,9 @@ BEGIN
             t.start_hash_code,
             t.end_hash_code,
             t.leader,
-            t.replicas
+            t.replicas,
+	    t.active_ssts_size,
+	    t.wals_size
         FROM
             yb_get_tablet_metadata() t
         LEFT JOIN
